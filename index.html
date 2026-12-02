@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Twin Finder — Find your audio twin</title>
+  <meta name="description" content="Build your Spotify twin profile from the details Spotify gives you — location, age, star sign, listening time, top artists and genre — and find the person who listens like you." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#">♪ Twin Finder</a>
+      <nav>
+        <a href="#create">Create your twin</a>
+        <a href="#matches">Find matches</a>
+        <a href="#how">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <p class="eyebrow">Inspired by Spotify Wrapped — Audio Twin</p>
+      <h1>Find the person who<br />listens <em>like you</em>.</h1>
+      <p class="lede">Spotify tells you your audio twin is out there — same top artists, same genre, same late-afternoon sessions. Twin Finder turns those clues into a profile you can actually match on.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#create">Create my twin profile</a>
+        <a class="btn ghost" href="#matches">See example matches</a>
+      </div>
+      <p class="privacy-note">V1 keeps everything in your browser. No account, no upload, no tracking — your profile is saved only on this device.</p>
+    </section>
+
+    <section id="create" class="wrap grid-two">
+      <div class="card form-card">
+        <h2>Create your twin profile</h2>
+        <p class="muted">Use the details from your Spotify Wrapped / Audio Twin screens. Birthday gives us your age and star sign automatically.</p>
+
+        <form id="twinForm">
+          <label>
+            What should we call you?
+            <input type="text" id="displayName" placeholder="e.g. Antonis" autocomplete="name" />
+          </label>
+
+          <div class="row">
+            <label>
+              City
+              <input type="text" id="city" placeholder="e.g. London" required />
+            </label>
+            <label>
+              Country
+              <input type="text" id="country" placeholder="e.g. United Kingdom" required />
+            </label>
+          </div>
+
+          <label>
+            Birthday
+            <input type="date" id="dob" required />
+            <span class="hint">We’ll work out your age and star sign from this.</span>
+          </label>
+
+          <div class="row">
+            <label>
+              Usually listens
+              <select id="listenTime" required>
+                <option value="">Choose…</option>
+                <option>Morning</option>
+                <option>Afternoon</option>
+                <option>Evening</option>
+                <option>Night</option>
+              </select>
+            </label>
+            <label>
+              Joined Spotify
+              <input type="month" id="joined" required />
+            </label>
+          </div>
+
+          <label>
+            Top artists
+            <textarea id="topArtists" rows="4" placeholder="One per line, or separated by commas — e.g.&#10;Dahi&#10;John Martyn&#10;Frank Ocean" required></textarea>
+            <span class="hint">Your top 10 if you have them. Order matters — first and last become your artist range.</span>
+          </label>
+
+          <label>
+            Top genre
+            <select id="topGenre" required>
+              <option value="">Choose…</option>
+              <option>Alternative R&amp;B</option>
+              <option>Indie</option>
+              <option>Hip-Hop</option>
+              <option>Pop</option>
+              <option>Rock</option>
+              <option>Electronic</option>
+              <option>Jazz</option>
+              <option>Soul</option>
+              <option>Afrobeats</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <button class="btn primary full" type="submit">Save my profile &amp; find matches</button>
+          <button class="btn ghost full" type="button" id="loadExample">Fill in the Perth example instead</button>
+        </form>
+      </div>
+
+      <div>
+        <div class="card twin-card" id="twinCard" aria-live="polite">
+          <p class="card-eyebrow">Your audio twin is close to</p>
+          <h3 id="cardLocation">—</h3>
+          <dl class="twin-facts">
+            <div><dt>Age</dt><dd id="cardAge">—</dd></div>
+            <div><dt>Star sign</dt><dd id="cardSign">—</dd></div>
+            <div><dt>Usually listens</dt><dd id="cardListen">—</dd></div>
+            <div><dt>Joined Spotify</dt><dd id="cardJoined">—</dd></div>
+          </dl>
+          <p class="twin-genre">Top genre: <strong id="cardGenre">—</strong></p>
+          <p class="twin-range" id="cardRange">Add your top artists to see your range.</p>
+          <button class="btn ghost" type="button" id="copyCard">Copy my twin card</button>
+          <p class="copy-status" id="copyStatus" role="status"></p>
+        </div>
+
+        <div class="card" id="how">
+          <h2>How matching works</h2>
+          <ol class="how-list">
+            <li><strong>Shared artists count most.</strong> Every top artist you both have is points — just like Spotify’s “16 of your top artists are the same”.</li>
+            <li><strong>Same top genre is a big boost.</strong> Alternative R&amp;B, Indie, Hip-Hop — if it matches, you’re already close.</li>
+            <li><strong>Then the little clues.</strong> Same listening time, close in age, same country, and a matching star sign nudge the score up.</li>
+          </ol>
+          <p class="muted small">Scores are out of 100 and shown with the breakdown, so you can see <em>why</em> someone is your twin — not just that they are.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="matches" class="wrap">
+      <h2>Your matches</h2>
+      <p class="muted">Save your profile above to rank these. The Perth twin below is the one from the Spotify screenshot — 24, Libra, Afternoon, joined July 2016, Alternative R&amp;B.</p>
+      <div id="matchList" class="match-list"></div>
+      <p class="muted small" id="matchNote">Showing example twins for now. In the next version these will be real people who’ve created a profile.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Twin Finder</strong> — a fan-made idea, not affiliated with Spotify. Spotify, Wrapped and Audio Twin are trademarks of Spotify AB.</p>
+      <p class="muted small">V1: static site, profiles stored in your browser only (localStorage). Next: shared profiles, real matching across users, and Spotify login to pull top artists automatically.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
