@@ -25,7 +25,17 @@ people on:
 Score is out of 100, with the breakdown shown so you can see *why*
 someone is your twin.
 
-## V1
+## The example twin — no dummy data
+
+There is exactly one twin listed, and it is the one from the Spotify
+screenshot above. No other twins are invented.
+
+- Perth, Australia · 24 · Libra · Afternoon · July 2016 · Alternative R&B
+- Artists named in the screenshot: Dahi, John Martyn only. The full
+  top-artist list was not shown, so no other artists are listed for
+  this twin.
+
+## V2 — search, filters, twin found
 
 Static site, no backend. Open `index.html` in a browser, or serve it with
 any static host / GitHub Pages.
@@ -33,12 +43,19 @@ any static host / GitHub Pages.
 - Create your twin profile: name, city/country, birthday (age + star sign
   are worked out automatically), usual listening time, when you joined
   Spotify, top artists, top genre.
-- See your Spotify-style twin card, copy it, and see ranked example matches.
+- Switch between **My profile** and **Twin found** on the twin card.
+- Tag a match as **Twin found** — the tag is saved in your browser, shows
+  as a badge on the match and on the Twin found card, and can be removed.
+- Search with filters: star sign (all 12), top genre, usual listening
+  time, country, and “show only twins I’ve tagged as found”.
+- See your Spotify-style twin card, copy it, and see your match score
+  against the example twin.
 - Profiles are saved in your browser only (`localStorage`).
 
 ## Next
 
-- Real shared profiles (not just example twins) — a small backend / database.
+- Real shared profiles (not just the example twin) — a small backend /
+  database, so filters have real people to search.
 - Spotify login to pull top artists and genre automatically.
 - Messaging / connecting with a match, with privacy controls.
 - Location-based matching and distance, not just same country.
@@ -49,6 +66,8 @@ any static host / GitHub Pages.
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
+
+Live: https://ant-mel.github.io/Spotify-twin-finder/
 
 Not affiliated with Spotify. Spotify, Wrapped and Audio Twin are
 trademarks of Spotify AB.

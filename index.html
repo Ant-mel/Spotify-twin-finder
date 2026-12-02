@@ -26,9 +26,9 @@
       <p class="lede">Spotify tells you your audio twin is out there — same top artists, same genre, same late-afternoon sessions. Twin Finder turns those clues into a profile you can actually match on.</p>
       <div class="hero-actions">
         <a class="btn primary" href="#create">Create my twin profile</a>
-        <a class="btn ghost" href="#matches">See example matches</a>
+        <a class="btn ghost" href="#matches">See the example twin</a>
       </div>
-      <p class="privacy-note">V1 keeps everything in your browser. No account, no upload, no tracking — your profile is saved only on this device.</p>
+      <p class="privacy-note">No dummy profiles. The only twin listed is the one from the Spotify screenshot below. Everything you enter is saved only in your browser.</p>
     </section>
 
     <section id="create" class="wrap grid-two">
@@ -78,7 +78,7 @@
 
           <label>
             Top artists
-            <textarea id="topArtists" rows="4" placeholder="One per line, or separated by commas — e.g.&#10;Dahi&#10;John Martyn&#10;Frank Ocean" required></textarea>
+            <textarea id="topArtists" rows="4" placeholder="One per line, or separated by commas — e.g.&#10;Dahi&#10;John Martyn" required></textarea>
             <span class="hint">Your top 10 if you have them. Order matters — first and last become your artist range.</span>
           </label>
 
@@ -99,13 +99,18 @@
             </select>
           </label>
 
-          <button class="btn primary full" type="submit">Save my profile &amp; find matches</button>
-          <button class="btn ghost full" type="button" id="loadExample">Fill in the Perth example instead</button>
+          <button class="btn primary full" type="submit">Save my profile &amp; find my twin</button>
+          <button class="btn ghost full" type="button" id="viewExample">View the example twin instead</button>
         </form>
       </div>
 
       <div>
-        <div class="card twin-card" id="twinCard" aria-live="polite">
+        <div class="tabs" role="tablist" aria-label="Twin card view">
+          <button class="tab-btn active" type="button" id="tabMe" role="tab" aria-selected="true">My profile</button>
+          <button class="tab-btn" type="button" id="tabTwin" role="tab" aria-selected="false">Twin found</button>
+        </div>
+
+        <div class="card twin-card" id="myCardView" aria-live="polite">
           <p class="card-eyebrow">Your audio twin is close to</p>
           <h3 id="cardLocation">—</h3>
           <dl class="twin-facts">
@@ -118,6 +123,21 @@
           <p class="twin-range" id="cardRange">Add your top artists to see your range.</p>
           <button class="btn ghost" type="button" id="copyCard">Copy my twin card</button>
           <p class="copy-status" id="copyStatus" role="status"></p>
+        </div>
+
+        <div class="card twin-card" id="twinCardView" hidden aria-live="polite">
+          <p class="card-eyebrow">Twin found <span class="badge-found" id="twinFoundBadge" hidden>★ Twin found</span></p>
+          <h3>Perth, Australia</h3>
+          <dl class="twin-facts">
+            <div><dt>Age</dt><dd>24</dd></div>
+            <div><dt>Star sign</dt><dd>Libra</dd></div>
+            <div><dt>Usually listens</dt><dd>Afternoon</dd></div>
+            <div><dt>Joined Spotify</dt><dd>July 2016</dd></div>
+          </dl>
+          <p class="twin-genre">Top genre: <strong>Alternative R&amp;B</strong></p>
+          <p class="twin-range">You two hop from <strong>Dahi</strong> to <strong>John Martyn</strong> without missing a beat. 16 of your top artists are the same. And you share <strong>Alternative R&amp;B</strong> as a top genre.</p>
+          <p class="muted small">The only twin in the site right now — taken straight from the Spotify screenshot. No other artists are listed for this twin, because Spotify only named Dahi and John Martyn.</p>
+          <p class="twin-connection" id="twinConnection">Save your profile to see how you match this twin.</p>
         </div>
 
         <div class="card" id="how">
@@ -133,17 +153,72 @@
     </section>
 
     <section id="matches" class="wrap">
-      <h2>Your matches</h2>
-      <p class="muted">Save your profile above to rank these. The Perth twin below is the one from the Spotify screenshot — 24, Libra, Afternoon, joined July 2016, Alternative R&amp;B.</p>
+      <h2>Find your twin</h2>
+      <p class="muted">Enter your profile above, then use the filters to search. Right now there is one twin to match against — the example from the Spotify screenshot. More twins will appear here once real people create a profile.</p>
+
+      <div class="card filters">
+        <h3>Filters</h3>
+        <div class="filter-row">
+          <label>
+            Star sign
+            <select id="filterSign">
+              <option value="">Any star sign</option>
+              <option>Aries</option><option>Taurus</option><option>Gemini</option>
+              <option>Cancer</option><option>Leo</option><option>Virgo</option>
+              <option>Libra</option><option>Scorpio</option><option>Sagittarius</option>
+              <option>Capricorn</option><option>Aquarius</option><option>Pisces</option>
+            </select>
+          </label>
+          <label>
+            Top genre
+            <select id="filterGenre">
+              <option value="">Any genre</option>
+              <option>Alternative R&amp;B</option>
+              <option>Indie</option>
+              <option>Hip-Hop</option>
+              <option>Pop</option>
+              <option>Rock</option>
+              <option>Electronic</option>
+              <option>Jazz</option>
+              <option>Soul</option>
+              <option>Afrobeats</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>
+            Usually listens
+            <select id="filterListen">
+              <option value="">Any time</option>
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+              <option>Night</option>
+            </select>
+          </label>
+          <label>
+            Country
+            <select id="filterCountry">
+              <option value="">Any country</option>
+              <option>Australia</option>
+              <option>United Kingdom</option>
+            </select>
+          </label>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" id="filterFoundOnly" /> Show only twins I’ve tagged as found
+        </label>
+        <button class="btn ghost" type="button" id="clearFilters">Clear filters</button>
+      </div>
+
       <div id="matchList" class="match-list"></div>
-      <p class="muted small" id="matchNote">Showing example twins for now. In the next version these will be real people who’ve created a profile.</p>
+      <p class="muted small" id="matchNote">No dummy profiles — just the example twin from Spotify, until real people join.</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p><strong>Twin Finder</strong> — a fan-made idea, not affiliated with Spotify. Spotify, Wrapped and Audio Twin are trademarks of Spotify AB.</p>
-      <p class="muted small">V1: static site, profiles stored in your browser only (localStorage). Next: shared profiles, real matching across users, and Spotify login to pull top artists automatically.</p>
+      <p class="muted small">V2: no dummy data. One example twin from the Spotify screenshot, with filters and a twin-found tag. Profiles are stored in your browser only (localStorage). Next: shared profiles, real matching across users, and Spotify login to pull top artists automatically.</p>
     </div>
   </footer>
 
